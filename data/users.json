@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Usuário Demo",
+    "email": "admin@ecommerce.local",
+    "password": "123456"
+  },
+  {
+    "name": "Cliente Informática",
+    "email": "cliente.informatica@teste.local",
+    "password": "senha123"
+  },
+  {
+    "name": "Cliente Casa",
+    "email": "cliente.casa@teste.local",
+    "password": "compra123"
+  }
+]
