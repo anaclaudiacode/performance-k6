@@ -49,7 +49,7 @@ Dashboard da execução fechada:
 
 ```bash
 K6_WEB_DASHBOARD=true \
-K6_WEB_DASHBOARD_EXPORT=reports/performance-summary.html \
+K6_WEB_DASHBOARD_EXPORT=reports/performance.html \
 k6 run tests/performance.js
 ```
 
@@ -165,7 +165,7 @@ Para exportar dashboards por endpoint:
 
 ```bash
 K6_WEB_DASHBOARD=true \
-K6_WEB_DASHBOARD_EXPORT=reports/bonus-products.html \
+K6_WEB_DASHBOARD_EXPORT=reports/bonusPerformance-summary.html \
 ENDPOINT=products k6 run tests/bonusPerformance.js
 ```
 
@@ -182,16 +182,16 @@ Execuções realizadas em 13/12/2026 com K6 v2.4.0:
 | Execução | Resultado |
 |---|---|
 | Checkout fechado | 97 iterações, 100% dos checks, 0% de falhas HTTP, 100% de sucesso do checkout; p95 de `POST /orders` em 76,5 ms. |
+| Catálogo aberto | 1.249 iterações, 100% dos checks, 0% de falhas HTTP; médias: catálogo 52,60 ms, busca 54,58 ms e detalhe 1,18 ms. Todos os thresholds passaram. |
 | `GET /products` | Média de 610,61 ms, p95 de 808,78 ms, 0% de falhas HTTP; acima do SLO de duração. |
 | `GET /search/products` | Média de 1.410 ms, p95 de 2.010 ms, 0% de falhas HTTP; acima do SLO de duração. |
 
-Os dashboards gerados estão em `reports/`:
+Dashboards dos dois modos em `tests/performance.js`:
 
-- [Checkout fechado](reports/performance-summary.html)
-- [GET /products](reports/bonus-products.html)
-- [GET /search/products](reports/bonus-search.html)
+- [Modelo fechado](reports/performance.html)
+- [Modelo aberto](reports/open-model.html)
 
-O documento [reports/evidencias-bonus.md](reports/evidencias-bonus.md) registra as requests, carga, métricas, comparação com o SLO e passos para reproduzir as execuções.
+O dashboard disponível para a investigação bônus de `GET /products` e os resultados medidos dos endpoints estão descritos em [reports/evidencias-bonus.md](reports/evidencias-bonus.md).
 
 ## Estrutura
 

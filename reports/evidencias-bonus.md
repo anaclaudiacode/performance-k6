@@ -22,9 +22,9 @@ Comparação: `GET /products` excedeu 400 ms em 210,61 ms; `GET /search/products
 
 ## Evidências anexas
 
-- Dashboard do fluxo principal fechado: [performance-summary.html](performance-summary.html)
-- Dashboard de `GET /products`: [bonus-products.html](bonus-products.html)
-- Dashboard de `GET /search/products`: [bonus-search.html](bonus-search.html)
+- Dashboard do modelo fechado de checkout (`tests/performance.js`): [performance.html](performance.html)
+- Dashboard do teste bônus de `GET /products` (`tests/bonusPerformance.js`): [bonusPerformance-summary.html](bonusPerformance-summary.html)
+- Dashboard de `GET /search/products`: não está atualmente em `reports/`; use o comando de reprodução abaixo para gerá-lo.
 
 Os endpoints e perfis de carga estão implementados em `config/bonus.js`, `helpers/requests/bonus.js` e `tests/bonusPerformance.js`. Os perfis de latência da API estão em `src/utils/performance.js`.
 
@@ -34,7 +34,7 @@ Com a API iniciada em outro terminal:
 
 ```bash
 K6_WEB_DASHBOARD=true \
-K6_WEB_DASHBOARD_EXPORT=reports/bonus-products.html \
+K6_WEB_DASHBOARD_EXPORT=reports/bonusPerformance-summary.html \
 ENDPOINT=products k6 run tests/bonusPerformance.js
 ```
 
